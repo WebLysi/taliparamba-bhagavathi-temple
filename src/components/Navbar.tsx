@@ -11,7 +11,11 @@ const Navbar = () => {
   const navItems = [
     { label: t.nav.history, href: '#history' },
     { label: t.nav.management, href: '#management' },
-    { label: t.nav.poojaTimings, href: '#timings' },
+    {
+      label: t.nav.poojaTimings,
+      href: '#upcoming-festival',
+      isNew: true,
+    },
     { label: t.nav.vazhipaad, href: '#vazhipaad' },
     { label: t.nav.gallery, href: '#gallery' },
     { label: t.nav.committee, href: '#committee' },
@@ -24,15 +28,19 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       const sections = navItems.map((item) => item.href.substring(1));
+
       const scrollPosition = window.scrollY + window.innerHeight * 0.4;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i]);
+
         if (section && section.offsetTop <= scrollPosition) {
           setActiveSection(`#${sections[i]}`);
-          break;
+          return;
         }
       }
+
+      setActiveSection('#home');
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -43,7 +51,12 @@ const Navbar = () => {
 
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
-    element?.scrollIntoView({ behavior: 'smooth' });
+
+    element?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+
     setIsOpen(false);
   };
 
@@ -51,12 +64,14 @@ const Navbar = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border shadow-sm">
       <div className="container mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 sm:h-16 md:h-20">
+          {/* Temple Logo and Name */}
           <div className="flex items-center space-x-2 sm:space-x-3 min-w-0 flex-shrink">
             <img
               src="/logo.webp"
               alt="Temple Logo"
               className="w-8 h-8 sm:w-10 sm:h-10 object-contain flex-shrink-0"
             />
+
             <span className="text-sm sm:text-sm md:text-lg font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent truncate">
               <span className="hidden lg:inline">{t.hero.title}</span>
             </span>
@@ -69,18 +84,25 @@ const Navbar = () => {
                 key={item.href}
                 variant="ghost"
                 onClick={() => scrollToSection(item.href)}
-                className={`hover:bg-transparent transition-all text-sm xl:text-base px-2 xl:px-3 py-1.5 h-auto ${
+                className={`!hover:bg-transparent hover:!bg-transparent hover:!text-primary transition-all text-sm xl:text-base px-2 xl:px-3 py-1.5 h-auto ${
                   activeSection === item.href
                     ? 'text-primary font-semibold'
-                    : 'hover:text-primary text-foreground'
+                    : 'text-foreground'
                 }`}
               >
-                <span className="relative inline-flex items-center justify-center leading-tight">
+                <span className="relative inline-flex items-center justify-center leading-tight gap-1.5">
                   <span>{item.label}</span>
+
+                  {item.isNew && (
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-1.5 py-0.5 text-[9px] font-bold leading-tight !text-white shadow-sm">
+                      {t.nav.newLabel}
+                    </span>
+                  )}
                 </span>
               </Button>
             ))}
 
+            {/* Desktop Language Toggle */}
             <Button
               variant="ghost"
               size="sm"
@@ -91,6 +113,7 @@ const Navbar = () => {
               }
             >
               <Globe className="h-4 w-4 mr-1" />
+
               <span className="text-sm font-medium">
                 {language === 'en' ? 'ML' : 'EN'}
               </span>
@@ -106,6 +129,7 @@ const Navbar = () => {
               className="px-2 sm:px-3 py-2 text-foreground hover:text-primary hover:bg-transparent border text-xs sm:text-sm"
             >
               <Globe className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
+
               <span className="text-xs sm:text-sm font-medium">
                 {language === 'en' ? 'ML' : 'EN'}
               </span>
@@ -118,6 +142,7 @@ const Navbar = () => {
                 className="relative w-10 h-10 sm:w-12 sm:h-12 border flex-shrink-0"
                 onClick={() => setIsOpen(!isOpen)}
                 aria-label="Toggle menu"
+                aria-expanded={isOpen}
               >
                 {isOpen ? (
                   <X className="h-5 w-5 sm:h-7 sm:w-7" />
@@ -137,14 +162,20 @@ const Navbar = () => {
                 key={item.href}
                 variant="ghost"
                 onClick={() => scrollToSection(item.href)}
-                className={`w-full justify-start hover:bg-transparent transition-all text-base sm:text-lg py-3 sm:py-5 h-auto ${
+                className={`w-full justify-start hover:!bg-transparent hover:!text-primary transition-all text-base sm:text-lg py-3 sm:py-5 h-auto ${
                   activeSection === item.href
                     ? 'text-primary font-semibold'
-                    : 'hover:text-primary text-foreground pl-4 sm:pl-5'
+                    : 'text-foreground pl-4 sm:pl-5'
                 }`}
               >
                 <span className="inline-flex flex-wrap items-center gap-2 leading-tight">
                   <span>{item.label}</span>
+
+                  {item.isNew && (
+                    <span className="inline-flex items-center rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-2 py-0.5 text-[10px] font-bold leading-tight !text-white shadow-sm">
+                      {t.nav.newLabel}
+                    </span>
+                  )}
                 </span>
               </Button>
             ))}

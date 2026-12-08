@@ -1,15 +1,14 @@
 import {
   CalendarDays,
-  Clock,
   MapPin,
-  ScrollText,
-  Landmark,
   Users,
+  Phone,
+  Landmark,
+  IndianRupee,
 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { useLanguage } from '@/context/LanguageContext';
-import posterEn from '@/assets/festival/sahasra-chandi-poster-en.jpeg';
-import posterMl from '@/assets/festival/sahasra-chandi-poster-ml.jpg';
+import poster from '@/assets/festival/makara-pongala-2027.webp';
 
 const LotusMark = ({ className = 'w-7 h-7' }: { className?: string }) => (
   <svg
@@ -30,7 +29,6 @@ const LotusMark = ({ className = 'w-7 h-7' }: { className?: string }) => (
 const UpcomingFestival = () => {
   const { language, t } = useLanguage();
   const festival = t.festival;
-  const poster = language === 'ml' ? posterMl : posterEn;
 
   return (
     <section
@@ -38,154 +36,163 @@ const UpcomingFestival = () => {
       className="scroll-mt-20 md:scroll-mt-24 py-16 sm:py-20 bg-background"
     >
       <div className="container mx-auto px-6 sm:px-8">
+        {/* Section Heading */}
         <div className="text-center mb-8 sm:mb-10">
           <div className="inline-flex items-center justify-center w-16 h-16 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-primary to-secondary mb-4 shadow-soft animate-float">
             <LotusMark className="w-8 h-8 text-white" />
           </div>
+
           <h2
             className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary"
-            style={{ fontFamily: "Georgia, 'Noto Serif Malayalam', serif" }}
+            style={{
+              fontFamily: "Georgia, 'Noto Serif Malayalam', serif",
+            }}
           >
             {festival.title}
           </h2>
-          {/* <LotusMark className="w-5 h-5 text-primary/80 mx-auto mt-3" /> */}
         </div>
 
         <Card className="overflow-hidden border-primary/20 shadow-soft bg-card">
           <div
-            className={`grid grid-cols-1 gap-0 ${language === 'ml' ? 'lg:grid-cols-[46%_54%]' : 'lg:grid-cols-2'}`}
+            className={`grid grid-cols-1 gap-0 ${
+              language === 'ml' ? 'lg:grid-cols-[46%_54%]' : 'lg:grid-cols-2'
+            }`}
           >
-            <div
-              className={`p-5 sm:p-8 lg:p-8 space-y-5 sm:space-y-5 ${language === 'ml' ? 'lg:[&_p]:text-[14px] lg:[&_li]:text-[14px] lg:[&_h3]:text-[18px] lg:[&_p]:leading-relaxed' : ''}`}
-            >
+            {/* LEFT SIDE — EVENT DETAILS */}
+            <div className="min-w-0 p-5 sm:p-8 lg:p-8 space-y-6">
+              {/* Event Name */}
               <div>
-                <div className="flex items-start gap-3">
-                  <div className="mt-0.5 w-9 h-9 rounded-full bg-gradient-to-br from-primary/15 to-secondary/15 flex items-center justify-center flex-shrink-0">
-                    <Users className="w-4 h-4 text-primary" />
-                  </div>
-                  <div>
-                    <p className="text-xs sm:text-sm text-muted-foreground">
-                      {festival.organisedByLabel}
-                    </p>
-                    <p className="text-base sm:text-lg font-bold text-foreground leading-snug">
-                      {festival.organisedBy}
-                    </p>
-                  </div>
-                </div>
+                <h3
+                  className="text-xl sm:text-2xl lg:text-3xl font-bold text-primary leading-snug"
+                  style={{
+                    fontFamily: "Georgia, 'Noto Serif Malayalam', serif",
+                  }}
+                >
+                  {festival.eventName}
+                </h3>
+
                 <p className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
                   {festival.intro}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="rounded-xl border border-primary/15 bg-muted/40 p-3.5">
-                  <div className="flex items-center gap-2 text-primary mb-1.5">
-                    <CalendarDays className="w-4 h-4" />
-                    <span className="text-xs font-semibold tracking-wide">
+              {/* Festival Date and Venue */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="rounded-xl border border-primary/15 bg-muted/40 p-4">
+                  <div className="flex items-center gap-2 text-primary mb-2">
+                    <CalendarDays className="w-5 h-5 shrink-0" />
+
+                    <span className="text-sm font-semibold">
                       {festival.dateLabel}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-[15px] font-semibold text-foreground leading-snug">
+
+                  <p className="text-sm sm:text-base font-semibold text-foreground leading-relaxed">
                     {festival.date}
                   </p>
                 </div>
-                <div className="rounded-xl border border-primary/15 bg-muted/40 p-3.5">
-                  <div className="flex items-center gap-2 text-primary mb-1.5">
-                    <Clock className="w-4 h-4" />
-                    <span className="text-xs font-semibold tracking-wide">
-                      {festival.timeLabel}
-                    </span>
-                  </div>
-                  <p className="text-sm sm:text-[15px] font-semibold text-foreground leading-snug">
-                    {festival.time}
-                  </p>
-                </div>
-                <div className="rounded-xl border border-primary/15 bg-muted/40 p-3.5">
-                  <div className="flex items-center gap-2 text-primary mb-1.5">
-                    <MapPin className="w-4 h-4" />
-                    <span className="text-xs font-semibold tracking-wide">
+
+                <div className="rounded-xl border border-primary/15 bg-muted/40 p-4">
+                  <div className="flex items-center gap-2 text-primary mb-2">
+                    <MapPin className="w-5 h-5 shrink-0" />
+
+                    <span className="text-sm font-semibold">
                       {festival.venueLabel}
                     </span>
                   </div>
-                  <p className="text-sm sm:text-[15px] font-semibold text-foreground leading-snug">
+
+                  <p className="text-sm sm:text-base font-semibold text-foreground leading-relaxed">
                     {festival.venue}
                   </p>
                 </div>
               </div>
 
+              {/* Pongala Registration */}
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <ScrollText className="w-5 h-5 text-primary" />
-                  <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                    {festival.scheduleTitle}
-                  </h3>
-                </div>
-                <div className="rounded-xl border border-primary/15 overflow-hidden">
-                  {festival.schedule.map((item, index) => (
-                    <div
-                      key={`${item.time}-${index}`}
-                      className={`grid gap-3 px-3.5 py-2.5 text-sm sm:text-[15px] ${
-                        language === 'ml'
-                          ? 'grid-cols-[6.8rem_1fr] sm:grid-cols-[9.5rem_1fr]'
-                          : 'grid-cols-[6.2rem_1fr] sm:grid-cols-[8.5rem_1fr]'
-                      } ${index % 2 === 0 ? 'bg-muted/50' : 'bg-card'}`}
-                    >
-                      <span className="font-semibold text-primary">
-                        {item.time}
-                      </span>
-                      <span className="text-foreground leading-snug">
-                        {item.programme}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                  <Users className="w-5 h-5 text-primary shrink-0" />
 
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <Users className="w-5 h-5 text-primary" />
-                  <h3 className="text-lg sm:text-xl font-bold text-foreground">
-                    {festival.discourseTitle}
-                  </h3>
-                </div>
-                <p className="text-sm sm:text-base text-muted-foreground">
-                  <span className="font-semibold text-foreground">
-                    {festival.acharyaLabel}
-                  </span>
-                  {' : '}
-                  {festival.acharya}
-                </p>
-              </div>
-
-              <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <Users className="w-5 h-5 text-primary" />
                   <h3 className="text-lg sm:text-xl font-bold text-foreground">
                     {festival.participationTitle}
                   </h3>
                 </div>
-                <ul className="space-y-2.5 pl-1">
-                  {festival.participation.map((point) => (
-                    <li
-                      key={point}
-                      className="flex gap-2.5 text-sm sm:text-base text-muted-foreground leading-relaxed"
-                    >
-                      <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                {festival.participation.map((point) => (
+                  <p
+                    key={point}
+                    className="text-sm sm:text-base text-muted-foreground leading-relaxed"
+                  >
+                    {point}
+                  </p>
+                ))}
               </div>
 
-              <div className="pt-1">
+              {/* Registration Deadline */}
+              <div className="rounded-xl border border-primary/20 bg-primary/5 p-4">
+                <div className="flex items-center gap-2 text-primary mb-2">
+                  <CalendarDays className="w-5 h-5 shrink-0" />
+
+                  <span className="text-sm font-semibold">
+                    {festival.deadlineLabel}
+                  </span>
+                </div>
+
+                <p className="text-lg sm:text-xl font-bold text-primary">
+                  {festival.deadline}
+                </p>
+              </div>
+
+              {/* Pongala Kit Charge */}
+              <div className="rounded-xl border border-primary/20 bg-muted/40 p-5 text-center">
+                <div className="flex items-center justify-center gap-2 mb-2 text-primary">
+                  <IndianRupee className="w-5 h-5" />
+
+                  <span className="font-semibold">
+                    {festival.kitChargeLabel}
+                  </span>
+                </div>
+
+                <p className="text-3xl font-bold text-primary">
+                  {festival.kitCharge}
+                </p>
+              </div>
+
+              {/* Contact Information */}
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <Phone className="w-5 h-5 text-primary shrink-0" />
+
+                  <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                    {festival.contactTitle}
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {festival.contactNumbers.map((number) => (
+                    <a
+                      key={number}
+                      href={`tel:+91${number}`}
+                      className="inline-flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/10 transition-colors"
+                    >
+                      <Phone className="w-4 h-4" />
+                      {number}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Temple Committee */}
+              <div className="border-t border-primary/15 pt-5">
                 <div className="flex items-start gap-3">
                   <div className="mt-0.5 w-9 h-9 rounded-full bg-gradient-to-br from-primary/15 to-secondary/15 flex items-center justify-center flex-shrink-0">
                     <Landmark className="w-4 h-4 text-primary" />
                   </div>
+
                   <div>
                     <p className="text-xs sm:text-sm text-muted-foreground">
                       {festival.footerLabel}
                     </p>
+
                     <p className="text-base font-bold text-foreground">
                       {festival.footer}
                     </p>
@@ -193,14 +200,14 @@ const UpcomingFestival = () => {
                 </div>
               </div>
             </div>
-            <div className="p-5 sm:p-6 lg:p-8 lg:pl-4 flex items-start">
-              <div className="w-full lg:sticky lg:top-28 self-start rounded-2xl overflow-hidden border border-primary/20 shadow-soft bg-muted/20">
+
+            {/* RIGHT SIDE — ORIGINAL POSTER */}
+            <div className="min-w-0 p-5 sm:p-6 lg:p-8 lg:pl-4 flex items-start">
+              <div className="w-full self-start rounded-2xl overflow-hidden border border-primary/20 shadow-soft bg-muted/20">
                 <img
                   src={poster}
                   alt={festival.posterAlt}
-                  className={`block w-full h-auto ${
-                    language === 'ml' ? 'lg:scale-y-[1.08] lg:origin-top' : ''
-                  }`}
+                  className="block w-full h-auto object-contain"
                 />
               </div>
             </div>

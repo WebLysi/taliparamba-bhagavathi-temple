@@ -93,67 +93,26 @@ Until the dilapidated Bhadrakali temple can be renovated, the current practice h
 
   festival: {
     title: 'Upcoming Festival',
-    eventName: 'Sahasra Chandi Parayanam',
-
-    organisedByLabel: 'Organised by',
-    organisedBy: 'Vaishnavam Satsanga Vedhi, Karivellur',
-
+    eventName: 'Prathishta Dhina Makara Pongala Mahotsavam',
     intro:
-      'Sahasra Chandi Parayanam (Devi Mahatmya Recitation) will be held at Taliparamba Sree Bhagavathi Temple on 18 October 2026. All devotees are welcome.',
-
-    dateLabel: 'Date',
-    date: 'Sunday, 18 October 2026',
-
-    timeLabel: 'Time',
-    time: 'From 7:00 AM onwards',
-
+      'The Prathishta Dhina Makara Pongala Mahotsavam will be celebrated at Taliparamba Sree Bhagavathi Temple from 13 to 21 January 2027. All devotees are cordially invited.',
+    dateLabel: 'Festival Dates',
+    date: '13 – 21 January 2027',
     venueLabel: 'Venue',
-    venue: 'Taliparamba Sree Bhagavathi Temple',
-
-    scheduleTitle: 'Programme Schedule',
-    schedule: [
-      {
-        time: '7:15 AM',
-        programme: 'Ceremonial Lighting of the Sacred Lamp',
-      },
-      {
-        time: '7:30 AM',
-        programme: 'Dasalaksha Sahasranama Kumkumarchana',
-      },
-      {
-        time: '8:30 AM',
-        programme: 'Morning Prasadam',
-      },
-      {
-        time: '9:00 AM',
-        programme: 'Devi Mahatmya Parayanam',
-      },
-      {
-        time: '11:30 AM',
-        programme: 'Discourse on Devi Mahatmya',
-      },
-      {
-        time: 'Thereafter',
-        programme: 'Yajna Prasadam & Annadanam',
-      },
-    ],
-
-    discourseTitle: 'Spiritual Discourse',
-
-    acharyaLabel: 'Acharya',
-    acharya: 'Vachavadhyan Subramanian Namboothiri',
-
-    participationTitle: 'Participation & Registration',
+    venue: 'Taliparamba Sree Bhagavathi Temple, Pookoth Street',
+    participationTitle: 'Pongala Registration',
     participation: [
-      'Only the first 125 registered devotees can participate.',
-      'Interested devotees should register by providing their name and phone number.',
+      'Women interested in offering Pongala to the Goddess are requested to inform the temple committee by 10 January 2027.',
     ],
-
-    footerLabel: 'Secretary / President',
+    deadlineLabel: 'Registration Deadline',
+    deadline: '10 January 2027',
+    kitChargeLabel: 'Pongala Kit Charge',
+    kitCharge: '₹500',
+    contactTitle: 'For More Information',
+    contactNumbers: ['8301836751', '9447025081', '6282851996'],
+    footerLabel: 'Temple Committee',
     footer: 'Taliparamba Sree Bhagavathi Temple',
-
-    posterAlt:
-      'Sahasra Chandi Parayanam poster — Sunday, 18 October 2026 at Taliparamba Sree Bhagavathi Temple',
+    posterAlt: 'Prathishta Dina Makara Pongala Mahotsavam 2027',
   },
 
   vazhipaad: {
